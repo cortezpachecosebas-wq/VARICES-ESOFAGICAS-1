@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fisiopatología de las Várices Esofágicas - Enfoque Nutricional</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 10px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 20px 0;
+            color: #4fc3f7;
+        }
+        
+        h3 {
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .simulation-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .animation-panel {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background-color: #2c3e50;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #34495e;
+        }
+        
+        .controls-panel {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background-color: #34495e;
+            border-radius: 10px;
+        }
+        
+        .slider-container {
+            margin: 20px 0;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 15px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #2c3e50;
+            outline: none;
+            border-radius: 10px;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+        }
+        
+        .buttons-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .info-section {
+            background-color: #34495e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .info-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 250px;
+            background-color: #2c3e50;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card h3 {
+            color: #ffcc00;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ffcc00;
+            padding-bottom: 5px;
+        }
+        
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        
+        .nutrition-section {
+            background-color: #34495e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .nutrition-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .nutrition-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: #2c3e50;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nutrition-card h3 {
+            color: #4fc3f7;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #4fc3f7;
+            padding-bottom: 5px;
+        }
+        
+        .food-list {
+            list-style-type: none;
+        }
+        
+        .food-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #34495e;
+        }
+        
+        .good {
+            color: #27ae60;
+        }
+        
+        .bad {
+            color: #e74c3c;
+        }
+        
+        /* Animation elements */
+        .esophagus {
+            position: absolute;
+            width: 80px;
+            height: 300px;
+            background: linear-gradient(to right, #95a5a6, #7f8c8d);
+            left: 50%;
+            top: 50px;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+        
+        .vein {
+            position: absolute;
+            background-color: #e74c3c;
+            border-radius: 5px;
+            transition: all 1s ease;
+        }
+        
+        .liver {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: #27ae60;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+        
+        .blood-cell {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+        }
+        
+        .portal-vein {
+            position: absolute;
+            width: 20px;
+            height: 80px;
+            background-color: #9b59b6;
+            bottom: 170px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .pressure-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .risk-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .risk-bar {
+            width: 100px;
+            height: 10px;
+            background-color: #2c3e50;
+            border-radius: 5px;
+            margin-left: 10px;
+            overflow: hidden;
+        }
+        
+        .risk-level {
+            height: 100%;
+            background: linear-gradient(to right, green, yellow, red);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .tab-container {
+            margin-top: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .tab.active {
+            background-color: #3498db;
+        }
+        
+        .tab-content {
+            background-color: #2c3e50;
+            padding: 15px;
+            border-radius: 0 5px 5px 5px;
+            min-height: 150px;
+        }
+        
+        .content {
+            display: none;
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        .quiz-container {
+            margin-top: 30px;
+            background-color: #34495e;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .quiz-question {
+            margin-bottom: 15px;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-option {
+            padding: 10px;
+            background-color: #2c3e50;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background-color: #3498db;
+        }
+        
+        .quiz-feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .correct {
+            background-color: #27ae60;
+        }
+        
+        .incorrect {
+            background-color: #e74c3c;
+        }
+        
+        @media (max-width: 768px) {
+            .simulation-container {
+                flex-direction: column;
+            }
+            
+            .animation-panel, .controls-panel {
+                width: 100%;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fisiopatología de las Várices Esofágicas</h1>
+            <p>Una simulación interactiva para comprender el desarrollo y las complicaciones de las várices esofágicas con enfoque nutricional</p>
+        </header>
+        
+        <div class="simulation-container">
+            <div class="animation-panel" id="animationPanel">
+                <!-- Animation elements will be added by JavaScript -->
+                <div class="esophagus"></div>
+                <div class="pressure-indicator">Presión Portal: <span id="pressureValue">5</span> mmHg</div>
+                <div class="risk-indicator">
+                    Riesgo de Sangrado: 
+                    <div class="risk-bar">
+                        <div class="risk-level" id="riskLevel"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls-panel">
+                <h2>Control de Simulación</h2>
+                <p>Utiliza los controles para modificar los factores que afectan la presión portal y observa cómo se desarrollan las várices esofágicas.</p>
+                
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Resistencia Hepática</span>
+                        <span id="resistanceValue">Normal</span>
+                    </div>
+                    <input type="range" id="resistanceSlider" min="0" max="100" value="30">
+                </div>
+                
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Flujo Sanguíneo Portal</span>
+                        <span id="flowValue">Normal</span>
+                    </div>
+                    <input type="range" id="flowSlider" min="0" max="100" value="30">
+                </div>
+                
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Presión Intraabdominal</span>
+                        <span id="abdominalValue">Normal</span>
+                    </div>
+                    <input type="range" id="abdominalSlider" min="0" max="100" value="30">
+                </div>
+                
+                <div class="buttons-container">
+                    <button id="startBtn">Iniciar Simulación</button>
+                    <button id="resetBtn">Reiniciar</button>
+                    <button id="infoBtn">Ver Información</button>
+                    <button id="scenarioBtn">Escenarios Clínicos</button>
+                    <button id="quizBtn">Cuestionario</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h2>¿Qué son las Várices Esofágicas?</h2>
+            <p>Las várices esofágicas son venas dilatadas en la pared del esófago que se desarrollan cuando el flujo sanguíneo a través del hígado está bloqueado. Esto ocurre frecuentemente en pacientes con <span class="highlight">cirrosis hepática</span> u otras enfermedades que causan <span class="highlight">hipertensión portal</span>.</p>
+            
+            <div class="tab-container">
+                <div class="tabs">
+                    <div class="tab active" data-tab="patho">Fisiopatología</div>
+                    <div class="tab" data-tab="causes">Causas</div>
+                    <div class="tab" data-tab="symptoms">Síntomas</div>
+                    <div class="tab" data-tab="treatment">Tratamiento</div>
+                </div>
+                
+                <div class="tab-content">
+                    <div class="content active" id="patho">
+                        <p>La hipertensión portal aumenta la presión en el sistema venoso portal, lo que lleva a la formación de colaterales portosistémicas, incluyendo las várices esofágicas. Cuando la presión portal supera los 10-12 mmHg, el riesgo de desarrollar várices aumenta significativamente.</p>
+                        <p>El aumento de presión hace que las venas se dilaten y se vuelvan tortuosas, debilitando sus paredes y aumentando el riesgo de ruptura y hemorragia.</p>
+                    </div>
+                    
+                    <div class="content" id="causes">
+                        <p>Las principales causas de la hipertensión portal y várices esofágicas incluyen:</p>
+                        <ul>
+                            <li>Cirrosis hepática (70-80% de los casos)</li>
+                            <li>Hepatitis viral crónica</li>
+                            <li>Consumo excesivo de alcohol</li>
+                            <li>Esteatosis hepática no alcohólica (relacionada con obesidad y mala alimentación)</li>
+                            <li>Enfermedades biliares obstructivas</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content" id="symptoms">
+                        <p>Las várices esofágicas generalmente son asintomáticas hasta que se rompen. Los signos y síntomas incluyen:</p>
+                        <ul>
+                            <li>Hematemesis (vómitos con sangre)</li>
+                            <li>Melena (heces negras alquitranadas)</li>
+                            <li>Mareo o desmayo</li>
+                            <li>Dolor abdominal</li>
+                            <li>Signos de enfermedad hepática crónica (ictericia, ascitis, etc.)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content" id="treatment">
+                        <p>El tratamiento se enfoca en prevenir la hemorragia y controlarla cuando ocurre:</p>
+                        <ul>
+                            <li>Betabloqueadores no selectivos (propranolol, nadolol) para reducir la presión portal</li>
+                            <li>Ligadura endoscópica de várices</li>
+                            <li>Escleroterapia endoscópica</li>
+                            <li>Derivación portosistémica intrahepática transyugular (TIPS)</li>
+                            <li>Manejo nutricional específico para reducir complicaciones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nutrition-section">
+            <h2>Nutrición y Várices Esofágicas</h2>
+            <p>La nutrición juega un papel crucial tanto en la prevención como en el manejo de las várices esofágicas. Una dieta adecuada puede ayudar a reducir la progresión de la enfermedad hepática y disminuir el riesgo de complicaciones.</p>
+            
+            <div class="nutrition-cards">
+                <div class="nutrition-card">
+                    <h3>Alimentos Beneficiosos</h3>
+                    <ul class="food-list">
+                        <li class="good">Frutas y verduras ricas en antioxidantes</li>
+                        <li class="good">Granos enteros y fibra dietética</li>
+                        <li class="good">Proteínas de alta calidad (pescado, pollo)</li>
+                        <li class="good">Alimentos bajos en sodio</li>
+                        <li class="good">Grasas saludables (aguacate, nueces, aceite de oliva)</li>
+                    </ul>
+                </div>
+                
+                <div class="nutrition-card">
+                    <h3>Alimentos Perjudiciales</h3>
+                    <ul class="food-list">
+                        <li class="bad">Alcohol y bebidas azucaradas</li>
+                        <li class="bad">Alimentos ricos en sodio</li>
+                        <li class="bad">Comidas picantes o irritantes</li>
+                        <li class="bad">Alimentos muy procesados</li>
+                        <li class="bad">Exceso de proteínas animales</li>
+                    </ul>
+                </div>
+                
+                <div class="nutrition-card">
+                    <h3>Recomendaciones Nutricionales</h3>
+                    <ul class="food-list">
+                        <li>Consumir comidas pequeñas y frecuentes</li>
+                        <li>Mantener una hidratación adecuada</li>
+                        <li>Controlar el consumo de sodio (< 2g/día)</li>
+                        <li>Priorizar proteínas vegetales sobre animales</li>
+                        <li>Suplementación con vitaminas del complejo B</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-cards">
+            <div class="card">
+                <h3>Mecanismo Fisiopatológico</h3>
+                <p>La hipertensión portal aumenta la presión en el sistema venoso portal, lo que lleva a la formación de colaterales portosistémicas, incluyendo las várices esofágicas.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Factores de Riesgo Nutricionales</h3>
+                <p>Consumo excesivo de alcohol, dieta alta en sodio, obesidad, diabetes tipo 2 y esteatosis hepática no alcohólica.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Complicaciones</h3>
+                <p>La principal complicación es la hemorragia digestiva alta, que puede poner en peligro la vida del paciente y tiene una alta tasa de recurrencia.</p>
+            </div>
+        </div>
+        
+        <div class="quiz-container" id="quizSection">
+            <h2>Cuestionario de Evaluación</h2>
+            
+            <div class="quiz-question">
+                <p>1. ¿Cuál es la principal causa de várices esofágicas?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">Hipertensión arterial sistémica</div>
+                    <div class="quiz-option" data-correct="true">Hipertensión portal</div>
+                    <div class="quiz-option" data-correct="false">Diabetes mellitus</div>
+                    <div class="quiz-option" data-correct="false">Enfermedad pulmonar obstructiva crónica</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+            
+            <div class="quiz-question">
+                <p>2. ¿Qué factor nutricional está más asociado con el desarrollo de enfermedad hepática que puede llevar a várices?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">Consumo excesivo de fibra</div>
+                    <div class="quiz-option" data-correct="false">Dieta vegana</div>
+                    <div class="quiz-option" data-correct="true">Consumo excesivo de alcohol</div>
+                    <div class="quiz-option" data-correct="false">Alta ingesta de vitaminas</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+            
+            <div class="quiz-question">
+                <p>3. ¿Cuál de estos alimentos sería más recomendable para un paciente con várices esofágicas?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">Embutidos y carnes procesadas</div>
+                    <div class="quiz-option" data-correct="false">Comida rápida</div>
+                    <div class="quiz-option" data-correct="false">Bebidas alcohólicas</div>
+                    <div class="quiz-option" data-correct="true">Verduras de hoja verde</div>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animationPanel = document.getElementById('animationPanel');
+            const pressureValue = document.getElementById('pressureValue');
+            const riskLevel = document.getElementById('riskLevel');
+            const resistanceSlider = document.getElementById('resistanceSlider');
+            const flowSlider = document.getElementById('flowSlider');
+            const abdominalSlider = document.getElementById('abdominalSlider');
+            const resistanceValue = document.getElementById('resistanceValue');
+            const flowValue = document.getElementById('flowValue');
+            const abdominalValue = document.getElementById('abdominalValue');
+            const startBtn = document.getElementById('startBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const infoBtn = document.getElementById('infoBtn');
+            const scenarioBtn = document.getElementById('scenarioBtn');
+            const quizBtn = document.getElementById('quizBtn');
+            const quizSection = document.getElementById('quizSection');
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.content');
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            
+            let animationActive = false;
+            let veins = [];
+            let bloodCells = [];
+            
+            // Initialize animation
+            function initAnimation() {
+                // Create liver
+                const liver = document.createElement('div');
+                liver.className = 'liver';
+                animationPanel.appendChild(liver);
+                
+                // Create portal vein
+                const portalVein = document.createElement('div');
+                portalVein.className = 'portal-vein';
+                animationPanel.appendChild(portalVein);
+                
+                // Create initial veins in esophagus
+                createVeins();
+                
+                // Initially hide quiz section
+                quizSection.style.display = 'none';
+            }
+            
+            function createVeins() {
+                // Remove existing veins if any
+                veins.forEach(vein => {
+                    if (vein.parentNode) {
+                        vein.parentNode.removeChild(vein);
+                    }
+                });
+                veins = [];
+                
+                const esophagus = document.querySelector('.esophagus');
+                const esophagusRect = esophagus.getBoundingClientRect();
+                const panelRect = animationPanel.getBoundingClientRect();
+                
+                const veinCount = 6;
+                const veinWidth = 5;
+                
+                for (let i = 0; i < veinCount; i++) {
+                    const vein = document.createElement('div');
+                    vein.className = 'vein';
+                    
+                    const positionX = esophagusRect.left - panelRect.left + (i % 2 === 0 ? -15 : esophagusRect.width + 10);
+                    const positionY = esophagusRect.top - panelRect.top + 50 + Math.floor(i / 2) * 80;
+                    
+                    vein.style.width = `${veinWidth}px`;
+                    vein.style.height = `30px`;
+                    vein.style.left = `${positionX}px`;
+                    vein.style.top = `${positionY}px`;
+                    
+                    animationPanel.appendChild(vein);
+                    veins.push(vein);
+                }
+            }
+            
+            function updateSimulation() {
+                if (!animationActive) return;
+                
+                // Calculate pressure based on slider values
+                const resistance = parseInt(resistanceSlider.value);
+                const flow = parseInt(flowSlider.value);
+                const abdominal = parseInt(abdominalSlider.value);
+                
+                const pressure = 5 + (resistance + flow + abdominal) / 15;
+                pressureValue.textContent = pressure.toFixed(1);
+                
+                // Calculate and update risk level
+                const risk = Math.min(100, Math.max(0, (pressure - 5) * 15));
+                riskLevel.style.width = `${risk}%`;
+                
+                // Update vein appearance based on pressure
+                const veinSize = 5 + (pressure - 5) / 2;
+                const veinColorIntensity = Math.min(255, 100 + (pressure - 5) * 20);
+                
+                veins.forEach(vein => {
+                    vein.style.width = `${veinSize}px`;
+                    vein.style.backgroundColor = `rgb(${veinColorIntensity}, 60, 60)`;
+                    
+                    // Make veins bulge with higher pressure
+                    if (pressure > 10) {
+                        vein.style.boxShadow = `0 0 10px rgb(${veinColorIntensity}, 60, 60)`;
+                    } else {
+                        vein.style.boxShadow = 'none';
+                    }
+                });
+                
+                // Create blood cells if pressure is high
+                if (pressure > 12 && Math.random() > 0.7) {
+                    createBloodCell();
+                }
+                
+                // Update blood cells
+                updateBloodCells();
+                
+                // Continue animation
+                requestAnimationFrame(updateSimulation);
+            }
+            
+            function createBloodCell() {
+                const bloodCell = document.createElement('div');
+                bloodCell.className = 'blood-cell';
+                
+                // Position near a random vein
+                const randomVein = veins[Math.floor(Math.random() * veins.length)];
+                const veinRect = randomVein.getBoundingClientRect();
+                const panelRect = animationPanel.getBoundingClientRect();
+                
+                bloodCell.style.left = `${veinRect.left - panelRect.left + 5}px`;
+                bloodCell.style.top = `${veinRect.top - panelRect.top}px`;
+                
+                animationPanel.appendChild(bloodCell);
+                
+                bloodCells.push({
+                    element: bloodCell,
+                    speed: 2 + Math.random() * 3,
+                    direction: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+            
+            function updateBloodCells() {
+                for (let i = bloodCells.length - 1; i >= 0; i--) {
+                    const bloodCell = bloodCells[i];
+                    const rect = bloodCell.element.getBoundingClientRect();
+                    const panelRect = animationPanel.getBoundingClientRect();
+                    
+                    // Move blood cell
+                    const currentTop = parseFloat(bloodCell.element.style.top || 0);
+                    bloodCell.element.style.top = `${currentTop + bloodCell.speed}px`;
+                    
+                    // Remove if out of bounds
+                    if (currentTop > panelRect.height) {
+                        bloodCell.element.parentNode.removeChild(bloodCell.element);
+                        bloodCells.splice(i, 1);
+                    }
+                }
+            }
+            
+            function showClinicalScenario() {
+                const scenarios = [
+                    {
+                        title: "Paciente con Cirrosis Alcohólica",
+                        resistance: 80,
+                        flow: 70,
+                        abdominal: 60,
+                        description: "Paciente masculino de 55 años con historial de consumo excesivo de alcohol durante 30 años. Presenta desnutrición, deficiencia de vitaminas B y ascitis. Su dieta ha sido pobre en proteínas y rica en sodio."
+                    },
+                    {
+                        title: "Hepatitis con Esteatosis No Alcohólica",
+                        resistance: 70,
+                        flow: 60,
+                        abdominal: 40,
+                        description: "Paciente femenino de 52 años con obesidad y diabetes tipo 2. Presenta hígado graso no alcohólico que progresó a cirrosis. Su dieta ha sido alta en carbohidratos refinados y grasas saturadas."
+                    },
+                    {
+                        title: "Cirrosis por Desnutrición Proteica",
+                        resistance: 75,
+                        flow: 50,
+                        abdominal: 45,
+                        description: "Paciente masculino de 60 años con historial de enfermedad inflamatoria intestinal y mala absorción. Desarrollo cirrosis por desnutrición proteico-calórica severa."
+                    }
+                ];
+                
+                const randomScenario = scenarios[Math.floor(Math.random() * scenarios.length)];
+                
+                // Apply scenario values
+                resistanceSlider.value = randomScenario.resistance;
+                flowSlider.value = randomScenario.flow;
+                abdominalSlider.value = randomScenario.abdominal;
+                
+                // Update labels
+                updateSliderLabels();
+                
+                // Show scenario info
+                alert(`${randomScenario.title}\n\n${randomScenario.description}\n\nLos valores se han ajustado para simular este escenario clínico.`);
+            }
+            
+            function updateSliderLabels() {
+                const resistance = parseInt(resistanceSlider.value);
+                const flow = parseInt(flowSlider.value);
+                const abdominal = parseInt(abdominalSlider.value);
+                
+                resistanceValue.textContent = resistance < 33 ? 'Baja' : resistance < 66 ? 'Normal' : 'Alta';
+                flowValue.textContent = flow < 33 ? 'Bajo' : flow < 66 ? 'Normal' : 'Alto';
+                abdominalValue.textContent = abdominal < 33 ? 'Baja' : abdominal < 66 ? 'Normal' : 'Alta';
+            }
+            
+            // Event listeners
+            startBtn.addEventListener('click', function() {
+                animationActive = true;
+                updateSimulation();
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                animationActive = false;
+                
+                // Reset sliders
+                resistanceSlider.value = 30;
+                flowSlider.value = 30;
+                abdominalSlider.value = 30;
+                
+                // Update labels
+                updateSliderLabels();
+                
+                // Reset pressure value
+                pressureValue.textContent = '5';
+                riskLevel.style.width = '0%';
+                
+                // Remove blood cells
+                bloodCells.forEach(cell => {
+                    if (cell.element.parentNode) {
+                        cell.element.parentNode.removeChild(cell.element);
+                    }
+                });
+                bloodCells = [];
+                
+                // Reset veins
+                createVeins();
+            });
+            
+            infoBtn.addEventListener('click', function() {
+                alert('Las várices esofágicas son dilataciones venosas patológicas que se forman como consecuencia de la hipertensión portal. Factores nutricionales como el consumo excesivo de alcohol, dietas altas en sodio y la obesidad pueden acelerar su desarrollo.');
+            });
+            
+            scenarioBtn.addEventListener('click', showClinicalScenario);
+            
+            quizBtn.addEventListener('click', function() {
+                quizSection.style.display = quizSection.style.display === 'none' ? 'block' : 'none';
+            });
+            
+            resistanceSlider.addEventListener('input', updateSliderLabels);
+            flowSlider.addEventListener('input', updateSliderLabels);
+            abdominalSlider.addEventListener('input', updateSliderLabels);
+            
+            // Tab functionality
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to current tab and content
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Quiz functionality
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const isCorrect = this.getAttribute('data-correct') === 'true';
+                    const feedback = this.parentElement.nextElementSibling;
+                    
+                    feedback.textContent = isCorrect ? 
+                        '¡Correcto! La respuesta es accurate.' : 
+                        'Incorrecto. Por favor, intenta again.';
+                    feedback.className = 'quiz-feedback ' + (isCorrect ? 'correct' : 'incorrect');
+                    feedback.style.display = 'block';
+                    
+                    // Disable all options in this question
+                    this.parentElement.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.style.pointerEvents = 'none';
+                        if (opt.getAttribute('data-correct') === 'true') {
+                            opt.style.backgroundColor = '#27ae60';
+                        }
+                    });
+                });
+            });
+            
+            // Initialize the animation
+            initAnimation();
+            
+            // Adjust veins on window resize
+            window.addEventListener('resize', createVeins);
+        });
+    </script>
+</body>
+</html>
